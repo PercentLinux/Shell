@@ -4,8 +4,9 @@ import Quickshell
 import Quickshell.Wayland
 import qs.core
 
-// Placeholder bar for step 1: proves that Theme, Tokens and Anims work.
-// The real bar (workspaces, tray, status icons) comes in step 2.
+// The bar, one per screen. Left: workspaces and active window.
+// Center: clock. Right: tray and status icons.
+// All data comes from services/, all look from Theme, Tokens and Anims.
 Variants {
     model: Quickshell.screens
 
@@ -25,13 +26,9 @@ Variants {
 
         WlrLayershell.namespace: "percent-bar"
 
-        SystemClock {
-            id: clock
-            precision: SystemClock.Minutes
-        }
-
         Rectangle {
             id: bg
+
             anchors {
                 fill: parent
                 margins: Tokens.spacingXs
@@ -52,39 +49,49 @@ Variants {
                 }
             }
 
+            // Left: stops before the clock so a long title is elided, not overlapped.
             RowLayout {
                 anchors {
-                    fill: parent
-                    leftMargin: Tokens.spacingLg
-                    rightMargin: Tokens.spacingLg
+                    left: parent.left
+                    right: clock.left
+                    verticalCenter: parent.verticalCenter
+                    leftMargin: Tokens.spacingSm
+                    rightMargin: Tokens.spacingMd
                 }
                 spacing: Tokens.spacingMd
 
-                Rectangle {
-                    implicitWidth: Tokens.spacingSm
-                    implicitHeight: Tokens.spacingSm
-                    radius: Tokens.radiusFull
-                    color: Theme.primary
+                Workspaces {
+                    targetScreen: win.modelData
                 }
 
-                Text {
-                    text: "Percent"
-                    color: Theme.surfaceText
-                    font.family: Tokens.fontText
-                    font.pixelSize: Tokens.fontBody
-                    font.weight: Font.DemiBold
+                ActiveWindow {
+                    visible: Config.barShowActiveWindow
+                    Layout.fillWidth: true
+                    Layout.maximumWidth: Tokens.activeWindowMaxWidth
                 }
 
                 Item {
                     Layout.fillWidth: true
                 }
+            }
 
-                Text {
-                    text: Qt.formatDateTime(clock.date, "ddd d MMM  hh:mm")
-                    color: Theme.surfaceTextVariant
-                    font.family: Tokens.fontText
-                    font.pixelSize: Tokens.fontBody
+            Clock {
+                id: clock
+
+                anchors.centerIn: parent
+            }
+
+            RowLayout {
+                anchors {
+                    right: parent.right
+                    verticalCenter: parent.verticalCenter
+                    rightMargin: Tokens.spacingSm
                 }
+                spacing: Tokens.spacingSm
+
+                TrayArea {}
+
+                StatusIcons {}
             }
         }
     }
