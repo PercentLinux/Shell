@@ -6,7 +6,7 @@ See [SPEC.md](SPEC.md) for the design rules, folder layout and build order.
 
 ## Status
 
-Step 1 of 9: skeleton, `Theme`, `Tokens`, `Anims`, `Config` and a placeholder bar. Not yet tested on a real Hyprland session.
+Step 1 of 9 done: skeleton, `Theme`, `Tokens`, `Anims`, `Config` and a placeholder bar. CI loads the shell on a headless sway without errors.
 
 ## Try it
 

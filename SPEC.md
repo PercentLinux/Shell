@@ -81,7 +81,7 @@ Installed to `~/.config/quickshell/percent/`, started with `qs -c percent`.
 
 | # | Step | Status |
 |---|------|--------|
-| 1 | Skeleton + Theme + Tokens + Anims | todo |
+| 1 | Skeleton + Theme + Tokens + Anims | done (CI smoke test green; not yet seen on a real session) |
 | 2 | Bar (workspaces, clock, tray, status icons) | todo |
 | 3 | Services (audio, network, battery, Hypr) | todo |
 | 4 | Launcher | todo |
@@ -106,3 +106,5 @@ Update the Status column after each step.
 - Dev machine: Debian 13, Hyprland, Quickshell, matugen.
 - Test loop: edit, then `qs -c percent` (Quickshell hot-reloads on save).
 - Repo: github.com/percentlinux/shell (this repo; layout in section 6 is the repo root).
+- CI: `.github/workflows/smoke.yml` runs the shell on a headless sway in a Debian 13 container, fails on QML errors, and uploads `screenshot.png` and logs as the `smoke-output` artifact. Check it after every push; fix QML errors from the log before moving on.
+- QML reserved names: do not use `short`, `long`, `int` and similar JS words, or `onX` names, as property names.
