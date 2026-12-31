@@ -38,7 +38,7 @@ Reference for feel only (do not copy code): Ryoku, Caelestia, Noctalia, DankMate
 
 ## 5. Animation (core/Anims.qml)
 
-- A small set of shared easing curves (standard, emphasized, decelerate) and durations (short, medium, long).
+- A small set of shared easing curves (standard, emphasized, decelerate) and durations (durShort, durMedium, durLong; plain short/long are reserved words in QML).
 - Panels slide or scale from their screen edge.
 - Hover, press and workspace changes use the same curves.
 - A global animation scale in `config.json` (0 disables animations).

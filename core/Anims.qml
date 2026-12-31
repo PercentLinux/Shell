@@ -9,7 +9,7 @@ import Quickshell
 // Usage in a module:
 //   Behavior on opacity {
 //       NumberAnimation {
-//           duration: Anims.medium
+//           duration: Anims.durMedium
 //           easing.type: Easing.BezierSpline
 //           easing.bezierCurve: Anims.standard
 //       }
@@ -23,7 +23,7 @@ Singleton {
 
     // Durations in milliseconds, scaled by animScale in config.json.
     // With animScale = 0 every duration becomes 0 (no animation).
-    readonly property int short: Math.round(150 * Config.animScale)
-    readonly property int medium: Math.round(300 * Config.animScale)
-    readonly property int long: Math.round(500 * Config.animScale)
+    readonly property int durShort: Math.round(150 * Config.animScale)
+    readonly property int durMedium: Math.round(300 * Config.animScale)
+    readonly property int durLong: Math.round(500 * Config.animScale)
 }

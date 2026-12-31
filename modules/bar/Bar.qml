@@ -46,7 +46,7 @@ Variants {
             Component.onCompleted: opacity = 1
             Behavior on opacity {
                 NumberAnimation {
-                    duration: Anims.medium
+                    duration: Anims.durMedium
                     easing.type: Easing.BezierSpline
                     easing.bezierCurve: Anims.standard
                 }
