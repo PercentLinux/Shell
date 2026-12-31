@@ -14,6 +14,16 @@ Singleton {
     readonly property string themeSource: adapter.themeSource
     readonly property var modules: adapter.modules
 
+    // Bar options
+    readonly property int barWorkspaceCount: adapter.bar.workspaceCount
+    readonly property bool barShowActiveWindow: adapter.bar.showActiveWindow
+    readonly property bool barShowTray: adapter.bar.showTray
+    readonly property bool barShowAudio: adapter.bar.showAudio
+    readonly property bool barShowNetwork: adapter.bar.showNetwork
+    readonly property bool barShowBattery: adapter.bar.showBattery
+    // Qt date format, for example "ddd d MMM  hh:mm"
+    readonly property string barClockFormat: adapter.bar.clockFormat
+
     function moduleEnabled(name: string): bool {
         return adapter.modules[name] === true;
     }
@@ -36,6 +46,15 @@ Singleton {
                 property bool osd: false
                 property bool controlcenter: false
                 property bool lock: false
+            }
+            property JsonObject bar: JsonObject {
+                property int workspaceCount: 5
+                property bool showActiveWindow: true
+                property bool showTray: true
+                property bool showAudio: true
+                property bool showNetwork: true
+                property bool showBattery: true
+                property string clockFormat: "ddd d MMM  hh:mm"
             }
         }
     }

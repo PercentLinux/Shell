@@ -82,8 +82,8 @@ Installed to `~/.config/quickshell/percent/`, started with `qs -c percent`.
 | # | Step | Status |
 |---|------|--------|
 | 1 | Skeleton + Theme + Tokens + Anims | done (CI smoke test green; not yet seen on a real session) |
-| 2 | Bar (workspaces, clock, tray, status icons) | todo |
-| 3 | Services (audio, network, battery, Hypr) | todo |
+| 2 | Bar (workspaces, active window, clock, tray, status icons) | done |
+| 3 | Services (audio, network, battery, Hypr) | done |
 | 4 | Launcher | todo |
 | 5 | Notifications + OSD | todo |
 | 6 | Control center | todo |

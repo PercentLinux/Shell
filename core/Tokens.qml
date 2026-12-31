@@ -29,9 +29,25 @@ Singleton {
     readonly property int fontTitle: 16
     readonly property int fontHeadline: 22
 
+    // Icon sizes
+    readonly property int iconSm: 16
+    readonly property int iconMd: 20
+
+    // Borders
+    readonly property int borderWidth: 1
+
     // Layout
     readonly property int barHeight: 40
+    readonly property int barItemHeight: 28
     readonly property int panelMargin: 8
+
+    // Bar details
+    readonly property int indicatorSize: 8
+    readonly property int indicatorActiveWidth: 24
+    readonly property int activeWindowMaxWidth: 360
+
+    // Interaction
+    readonly property real pressScale: 0.94
 
     // Elevation: shadow radius and opacity per level (0 = none)
     readonly property var shadowRadius: [0, 8, 16, 28]

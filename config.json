@@ -9,5 +9,14 @@
     "osd": false,
     "controlcenter": false,
     "lock": false
+  },
+  "bar": {
+    "workspaceCount": 5,
+    "showActiveWindow": true,
+    "showTray": true,
+    "showAudio": true,
+    "showNetwork": true,
+    "showBattery": true,
+    "clockFormat": "ddd d MMM  hh:mm"
   }
 }
