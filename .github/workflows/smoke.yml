@@ -1,0 +1,51 @@
+name: smoke
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  smoke:
+    name: Shell loads on a headless compositor
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: debian:trixie
+
+    steps:
+      - name: Install dependencies
+        run: |
+          set -eux
+          apt-get update
+          apt-get install -y --no-install-recommends ca-certificates git
+          echo "deb http://deb.debian.org/debian trixie-backports main" \
+            > /etc/apt/sources.list.d/backports.list
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            sway grim fonts-inter dbus-daemon \
+            qt6-wayland qt6-svg-plugins
+          apt-get install -y --no-install-recommends -t trixie-backports quickshell
+          quickshell --version || qs --version || true
+
+      - uses: actions/checkout@v4
+
+      - name: Run smoke test
+        run: |
+          set -eux
+          useradd -m ci
+          mkdir -p /tmp/out
+          chown ci /tmp/out
+          chmod -R a+rX "$GITHUB_WORKSPACE"
+          runuser -u ci -- env WORKSPACE="$GITHUB_WORKSPACE" OUT=/tmp/out \
+            bash "$GITHUB_WORKSPACE/.github/scripts/smoke.sh"
+
+      - name: Upload screenshot and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-output
+          path: /tmp/out
+          if-no-files-found: warn
