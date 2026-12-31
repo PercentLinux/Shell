@@ -1,0 +1,13 @@
+{
+  "animScale": 1.0,
+  "themeSource": "preset",
+  "modules": {
+    "bar": true,
+    "launcher": false,
+    "overview": false,
+    "notifications": false,
+    "osd": false,
+    "controlcenter": false,
+    "lock": false
+  }
+}

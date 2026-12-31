@@ -1,0 +1,11 @@
+# Pass this file to matugen with -c, for example:
+#   matugen image ~/Pictures/wall.png -c ~/.config/quickshell/percent/matugen/config.toml
+#
+# Writes ~/.config/percent/colors.json, which core/Theme.qml watches live.
+# Set "themeSource": "matugen" in config.json to use it.
+
+[config]
+
+[templates.percent]
+input_path = '~/.config/quickshell/percent/matugen/colors.template.json'
+output_path = '~/.config/percent/colors.json'
