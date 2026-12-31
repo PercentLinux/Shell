@@ -15,7 +15,7 @@ Singleton {
     readonly property bool dynamic: Config.themeSource === "matugen"
 
     readonly property color primary: dynamic ? file.primary : preset.primary
-    readonly property color onPrimary: dynamic ? file.onPrimary : preset.onPrimary
+    readonly property color primaryText: dynamic ? file.primaryText : preset.primaryText
     readonly property color secondary: dynamic ? file.secondary : preset.secondary
 
     readonly property color surface: dynamic ? file.surface : preset.surface
@@ -23,8 +23,8 @@ Singleton {
     readonly property color surfaceContainer: dynamic ? file.surfaceContainer : preset.surfaceContainer
     readonly property color surfaceContainerHigh: dynamic ? file.surfaceContainerHigh : preset.surfaceContainerHigh
 
-    readonly property color onSurface: dynamic ? file.onSurface : preset.onSurface
-    readonly property color onSurfaceVariant: dynamic ? file.onSurfaceVariant : preset.onSurfaceVariant
+    readonly property color surfaceText: dynamic ? file.surfaceText : preset.surfaceText
+    readonly property color surfaceTextVariant: dynamic ? file.surfaceTextVariant : preset.surfaceTextVariant
     readonly property color outline: dynamic ? file.outline : preset.outline
     readonly property color error: dynamic ? file.error : preset.error
 
@@ -32,14 +32,14 @@ Singleton {
     // the accent and text colors are placeholders to be tuned.
     readonly property QtObject preset: QtObject {
         readonly property string primary: "#E0B98A"
-        readonly property string onPrimary: "#3A2A12"
+        readonly property string primaryText: "#3A2A12"
         readonly property string secondary: "#C7B299"
         readonly property string surface: "#1A160F"
         readonly property string surfaceContainerLow: "#241E16"
         readonly property string surfaceContainer: "#30271E"
         readonly property string surfaceContainerHigh: "#4C4136"
-        readonly property string onSurface: "#EDE0D0"
-        readonly property string onSurfaceVariant: "#CDBFAE"
+        readonly property string surfaceText: "#EDE0D0"
+        readonly property string surfaceTextVariant: "#CDBFAE"
         readonly property string outline: "#6D5E4F"
         readonly property string error: "#FFB4AB"
     }
@@ -56,14 +56,14 @@ Singleton {
             id: file
 
             property string primary: root.preset.primary
-            property string onPrimary: root.preset.onPrimary
+            property string primaryText: root.preset.primaryText
             property string secondary: root.preset.secondary
             property string surface: root.preset.surface
             property string surfaceContainerLow: root.preset.surfaceContainerLow
             property string surfaceContainer: root.preset.surfaceContainer
             property string surfaceContainerHigh: root.preset.surfaceContainerHigh
-            property string onSurface: root.preset.onSurface
-            property string onSurfaceVariant: root.preset.onSurfaceVariant
+            property string surfaceText: root.preset.surfaceText
+            property string surfaceTextVariant: root.preset.surfaceTextVariant
             property string outline: root.preset.outline
             property string error: root.preset.error
         }

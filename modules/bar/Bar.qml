@@ -69,7 +69,7 @@ Variants {
 
                 Text {
                     text: "Percent"
-                    color: Theme.onSurface
+                    color: Theme.surfaceText
                     font.family: Tokens.fontText
                     font.pixelSize: Tokens.fontBody
                     font.weight: Font.DemiBold
@@ -81,7 +81,7 @@ Variants {
 
                 Text {
                     text: Qt.formatDateTime(clock.date, "ddd d MMM  hh:mm")
-                    color: Theme.onSurfaceVariant
+                    color: Theme.surfaceTextVariant
                     font.family: Tokens.fontText
                     font.pixelSize: Tokens.fontBody
                 }

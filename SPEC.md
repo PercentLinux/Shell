@@ -26,7 +26,8 @@ Reference for feel only (do not copy code): Ryoku, Caelestia, Noctalia, DankMate
 - `core/Theme.qml` is a singleton that watches that file with `FileView` and updates live.
 - Sources the user can pick: wallpaper, custom color, or a preset.
 - Default preset "Percent": `#1A160F`, `#30271E`, `#4C4136`, `#6D5E4F`.
-- Theme exposes at least: `primary`, `onPrimary`, `secondary`, `surface`, `surfaceContainer` (several levels), `onSurface`, `outline`, `error`.
+- Theme exposes at least: `primary`, `primaryText`, `secondary`, `surface`, `surfaceContainer` (several levels), `surfaceText`, `outline`, `error`.
+- Do not name properties `onX` (for example `onSurface`): QML reads them as signal handlers. Text-on-color roles are `primaryText`, `surfaceText`, `surfaceTextVariant`.
 
 ## 4. Design tokens (core/Tokens.qml)
 
